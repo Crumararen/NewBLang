@@ -5,7 +5,7 @@ with tempfile.TemporaryDirectory() as tmp:
     path = Path(tmp)/'TEST.B'
     def compile_b(source, valid=True):
         path.write_text(source)
-        p = subprocess.run(['./b32v07',str(path),'-tlinux'],capture_output=True,text=True)
+        p = subprocess.run(['./b32',str(path),'-tlinux'],capture_output=True,text=True)
         assert (p.returncode == 0) == valid, (source,p.stderr)
         return p.stdout
     body = 'push(x)\n    drop x\nreadback()\n    return pop\n'
