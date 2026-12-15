@@ -26,7 +26,7 @@ static int location(void)
         if((v->kind!=DOUBLE&&v->kind!=FOURTH)||i>(unsigned long)v->kind)
             fail("invalid word part");
         bytes=4/v->kind;
-        if(i>1) emit("    add eax,%lu\n",(i-1)*bytes);
+        if(i<(unsigned long)v->kind) emit("    add eax,%lu\n",(i-1)*bytes);
         return bytes;
     }
     if(v->kind!=DOUBLE&&v->kind!=FOURTH)
@@ -34,10 +34,19 @@ static int location(void)
     bytes=4/v->kind;
     expr(1);need("]");
     emit("    cmp eax,%d\n    ja __bfault\n    mov edx,eax\n",v->kind);
-    address(v);
-    /* Both 0 and 1 select the base address, with different widths. */
-    emit("    mov ecx,edx\n    sub ecx,1\n    adc ecx,0\n"
-         "    lea eax,[eax+ecx*%d]\n",bytes);
+    address(v);\
+    {
+        int end = label();
+
+        emit(" test edx,edx\n");
+        jump("jz",end);
+
+        emit(" mov ecx,%d\n",v->kind);
+        emit(" sub ecx,edx\n");
+        emit(" lea eax,[eax+ecx*%d]\n",bytes);
+
+        mark(end);
+    }
     return -bytes;
 }
 static void stringlit(void)
