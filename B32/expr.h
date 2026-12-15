@@ -26,7 +26,7 @@ static int location(void)
         if((v->kind!=DOUBLE&&v->kind!=FOURTH)||i>(unsigned long)v->kind)
             fail("invalid word part");
         bytes=4/v->kind;
-        if(i<(unsigned long)v->kind) emit("    add eax,%lu\n",(i-1)*bytes);
+        if(i<(unsigned long)v->kind) emit("    add eax,%lu\n",4UL-i*bytes);
         return bytes;
     }
     if(v->kind!=DOUBLE&&v->kind!=FOURTH)
