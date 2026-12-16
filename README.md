@@ -30,20 +30,20 @@ The intended language family is organized as follows:
 
     B8          B16         B32         B64         Region size
     -----------------------------------------------------------
-    full        double      fourth      eighth      8 bits
-                full        double      fourth      16 bits
-                            full        double      32 bits
+    full        dual        quad        octa         8 bits
+                full        dual        quad        16 bits
+                            full        dual        32 bits
                                         full        64 bits
 
 A FULL is always read or written as an entire word.
 
-A DOUBLE may be accessed in either half, or as a complete word:
+A DUAL may be accessed in either half, or as a complete word:
 
     d[0]        Complete 32-bit word
     d[1]        First (upper) 16-bit half
     d[2]        Second (lower) 16-bit half
 
-A FOURTH may be accessed in any quarter, or as a complete word:
+A QUAD may be accessed in any quarter, or as a complete word:
 
     q[0]        Complete 32-bit word
     q[1]        First (uppermost) 8-bit quarter
@@ -52,7 +52,7 @@ A FOURTH may be accessed in any quarter, or as a complete word:
     q[4]        Fourth (lowermost) 8-bit quarter
 
 These fractional accesses do not alter the storage size of a variable.
-The same principle extends to EIGHTH in the B64 language.
+The same principle extends to OCTA in the B64 language.
 
 Arithmetic operates on unsigned machine words and wraps on overflow.
 Zero is false; any nonzero value is true.
