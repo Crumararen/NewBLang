@@ -23,7 +23,7 @@ will be given its own folder in this repository.
 -------------------
 
 All variables occupy a complete machine word. In B32, this word is
-32 bits wide. FULL, DOUBLE, and FOURTH do not represent objects of
+32 bits wide. FULL, DUAL, and QUAD do not represent objects of
 different sizes. Rather, they determine how a word may be accessed.
 
 The intended language family is organized as follows:
