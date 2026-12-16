@@ -1,1 +1,4 @@
-*.b linguist-language=B32
+*.b64 linguist-language=NewB
+*.b32 linguist-language=NewB
+*.b16 linguist-language=NewB
+*.b8 linguist-language=NewB
