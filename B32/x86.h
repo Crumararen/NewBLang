@@ -6,7 +6,7 @@ static Sym global[LIMIT],local[128];
 static int ng,nl,serial,depth;
 static FILE *out;
 static unsigned long softwords=4096UL;
-static char *prefix="_";
+static char *prefix="the_great_";
 static void emit(const char *fmt,...)
 {
     va_list ap;

@@ -1,4 +1,4 @@
-/* B32 0.7. Compile this translation unit alone. */
+/* B32 0.1.0 - finally. the proper public release. */
 #include "lexer.h"
 #include "x86.h"
 #include "expr.h"

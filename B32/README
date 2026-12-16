@@ -1,9 +1,6 @@
 B32 - THE NEW B PROGRAMMING LANGUAGE
 ===================================
 
-OVERVIEW
---------
-
 B32 is a low-level systems programming language based on B, the language
 originally developed at Bell Labs. It is intended as a companion to C
 and as an intermediate step between assembly language and C.
@@ -13,7 +10,10 @@ functions, expressions, structured control flow, and automatic local
 variables. Its purpose is to simplify programming above the assembly
 level without introducing the complexity of a conventional type system.
 
-B32 is the 32-bit member of the New B language family.
+B32 is the 32-bit member of the New B language family. This particular
+compiler/distribution of B is designed for use on linux, windows, or
+dos-based systems running 32-bit or higher processors compatible with
+the i386 architecture and is written in C. 
 
 
 1. THE MACHINE WORD
