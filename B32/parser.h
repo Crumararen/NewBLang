@@ -93,8 +93,8 @@ static int kind(void)
 {
     if(take("reserve")) return RESERVE;
     if(take("full")) return FULL;
-    if(take("dual")) return DOUBLE; /* I changed the naming convention after this compiler was basically done... */
-    if(take("quad")) return FOURTH; /* Perhaps I will eventually change the enums but I don't care right now. */
+    if(take("dual")) return DOUBLE;
+    if(take("quad")) return FOURTH;
     return 0;
 }
 static unsigned long blocksize(void)
